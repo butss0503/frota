@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), crypto = require("node:crypto");
 
-function servidor() {
+function servidor(comSenha = true) {
   const abas = {}, props = {}, cache = {}, drive = {}, emails = [];
   const folha = () => {
     const m = [];
@@ -35,7 +35,7 @@ function servidor() {
   });
   const ler = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
   vm.runInContext(ler("regras.js"), ctx);
-  vm.runInContext(ler("Code.gs").replace("SENHA_MOTORISTA = ''", "SENHA_MOTORISTA = 'moto123'").replace("SENHA_GESTOR = ''", "SENHA_GESTOR = 'gestor123'"), ctx);
+  vm.runInContext(ler("Code.gs").replace("EXIGIR_SENHA = false", "EXIGIR_SENHA = " + comSenha).replace("SENHA_MOTORISTA = ''", "SENHA_MOTORISTA = 'moto123'").replace("SENHA_GESTOR = ''", "SENHA_GESTOR = 'gestor123'"), ctx);
   ctx.configurarSenhas();
   const post = (o) => ctx.doPost({ postData: { contents: JSON.stringify(o) } });
   const token = (role, senha) => post({ action: "login", role, senha }).token;
@@ -51,6 +51,14 @@ test("sem token ou com token adulterado não entra", () => {
   const forjado = Buffer.from(JSON.stringify({ r: "gestor", e: Date.now() + 1e9 })).toString("base64url") + "." + s.moto.split(".")[1];
   assert.equal(s.post({ action: "sync", token: forjado }).codigo, "AUTH");
   assert.equal(s.post({ action: "login", role: "gestor", senha: "moto123" }).codigo, "SENHA");
+});
+
+test("sem senha (configuração atual) qualquer aparelho lê, grava e exclui", () => {
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "Code.gs"), "utf8"), /const EXIGIR_SENHA = false;/);
+  const s = servidor(false);
+  assert.equal(s.post({ action: "sync", registros: [cam()] }).gravados.length, 1);
+  assert.equal(s.post({ action: "sync", desde: 0 }).novos.length, 1);
+  assert.equal(s.post({ action: "sync", registros: [cam({ atualizadoEm: 200, excluido: true })] }).gravados.length, 1);
 });
 
 test("o que um aparelho grava o outro recebe, uma vez só", () => {

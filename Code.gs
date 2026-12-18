@@ -12,6 +12,11 @@
  */
 
 const TIMEZONE = 'America/Sao_Paulo';
+
+// false = sem senha: quem tiver o endereço do app lê, grava e exclui tudo.
+// Para exigir senha: true aqui e em config.js, e execute configurarSenhas().
+const EXIGIR_SENHA = false;
+
 const TOKEN_DIAS = { motorista: 30, gestor: 7 };
 const MAX_FALHAS_LOGIN = 20;      // por perfil, a cada 10 minutos
 const MAX_JSON = 45000;           // limite de uma célula do Sheets é 50.000
@@ -43,6 +48,7 @@ const MOTORISTA_INCLUI = ['checklist', 'foto'];
 // ============================================================================
 // CONFIGURAÇÃO (executar manualmente no editor)
 // ============================================================================
+/** Só é necessária quando EXIGIR_SENHA = true. */
 function configurarSenhas() {
   const SENHA_MOTORISTA = ''; // ← preencha, execute e depois APAGUE
   const SENHA_GESTOR = '';    // ← preencha, execute e depois APAGUE
@@ -265,7 +271,7 @@ function doPost(e) {
   try { params = JSON.parse(e.postData.contents); } catch (err) { return erro('Requisição inválida.'); }
   try {
     if (params.action === 'login') return acaoLogin(params);
-    const role = validarToken(params.token);
+    const role = EXIGIR_SENHA ? validarToken(params.token) : 'gestor';
     if (!role) return erro('Sessão expirada. Entre novamente.', 'AUTH');
     if (params.action === 'foto') return acaoFoto(params);
     if (params.action !== 'sync' && params.action !== 'enviarFoto') return erro('Ação desconhecida: ' + params.action);

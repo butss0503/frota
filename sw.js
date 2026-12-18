@@ -1,7 +1,7 @@
 // Deixa a Frota abrir sem internet. Busca a versão nova na rede; se ela falhar ou
 // demorar mais de 3 s, usa a cópia guardada. O Apps Script nunca passa por aqui.
 // Ao publicar mudanças, troque o número da versão.
-const CACHE = "ga-frota-v1";
+const CACHE = "ga-frota-v2";
 const SHELL = ["index.html", "styles.css", "config.js", "regras.js", "dados.js", "app.js", "app.webmanifest",
   "assets/logo-negativo.png", "assets/logo-preto.png", "assets/favicon-32.png", "assets/icone-192.png",
   "assets/fonts/archivo-latin.woff2", "assets/fonts/archivo-latin-ext.woff2",

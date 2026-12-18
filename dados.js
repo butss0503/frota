@@ -14,6 +14,7 @@ class ErroAPI extends Error {
 
 const Dados = {
   API_URL: (window.FROTA_CONFIG || {}).API_URL || "",
+  SENHA: !!(window.FROTA_CONFIG || {}).EXIGIR_SENHA,
   db: null,
   mapa: new Map(),        // id → registro, inclusive excluídos
   aoMudar: () => {},      // a tela se redesenha
@@ -47,7 +48,7 @@ const Dados = {
       await this.gravarMeta("desde", 0);
       await this.gravarMeta("apiUrl", this.API_URL);
     }
-    this.mudarEstado(this.API_URL ? (this.sessao ? "enviando" : "login") : "local");
+    this.mudarEstado(this.API_URL ? (this.liberado() ? "enviando" : "login") : "local");
   },
 
   pedir(loja, modo, fn) {
@@ -99,7 +100,9 @@ const Dados = {
 
   // ------------------------------------------------------------ servidor
   mudarEstado(e, erro = "") { this.estado = e; this.erro = erro; this.aoEstado(); },
-  perfil() { return this.API_URL ? (this.sessao ? this.sessao.role : null) : "gestor"; },
+  /** Pode falar com a planilha: sem senha, sempre; com senha, só depois de entrar. */
+  liberado() { return !!this.API_URL && (!this.SENHA || !!this.sessao); },
+  perfil() { return this.API_URL && this.SENHA ? (this.sessao ? this.sessao.role : null) : "gestor"; },
 
   async chamar(action, dados = {}) {
     const ctrl = new AbortController();
@@ -138,7 +141,7 @@ const Dados = {
   denovo: false,
   /** Uma sincronização por vez; pedidos feitos no meio rodam logo depois. */
   sincronizar() {
-    if (!this.API_URL || !this.sessao) return Promise.resolve();
+    if (!this.liberado()) return Promise.resolve();
     if (this.rodando) { this.denovo = true; return this.rodando; }
     this.rodando = (async () => {
       this.mudarEstado("enviando");
@@ -245,7 +248,7 @@ const Dados = {
     if (!this.urls.has(id)) {
       const p = (async () => {
         let b = await this.blob(id);
-        if (!b && this.API_URL && this.sessao) {
+        if (!b && this.liberado()) {
           b = this.deBase64((await this.chamar("foto", { id })).dados);
           await this.gravarBlob(id, b);
         }

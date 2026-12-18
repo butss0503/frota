@@ -859,7 +859,7 @@ function mostrarNuvem() {
   $("luz").className = "luz " + Dados.estado;
   $("nuvemTexto").textContent = textoNuvem();
   $("btnNuvem").title = textoNuvem() + ". Ajustes e sincronização";
-  $("btnPerfil").hidden = !Dados.sessao;
+  $("btnPerfil").hidden = !(Dados.SENHA && Dados.sessao);
   $("perfilNome").textContent = gestor() ? "Gestor" : "Motorista";
   if (Dados.estado === "ok") semear();
 }
@@ -907,7 +907,7 @@ const Avisos = {
   mostrarNuvem();
   if (Dados.estado === "local") semear();
   trocarAba();
-  if (Dados.API_URL && !Dados.sessao) Janelas.login(true);
+  if (Dados.estado === "login") Janelas.login(true);
   Dados.sincronizar();
   setInterval(() => { if (!document.hidden) Dados.sincronizar(); }, 120000);
 

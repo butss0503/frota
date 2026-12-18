@@ -7,10 +7,8 @@ Para celular e PC verem a mesma coisa, faça os passos 1 e 2, uma vez só.
 
 1. Crie uma planilha vazia no Google Sheets com o nome **Frota** e deixe-a privada.
 2. Nela, abra **Extensões > Apps Script**, apague o que houver e cole todo o conteúdo de `Code.gs`.
-3. Na função `configurarSenhas`, escreva as duas senhas (Motorista e Gestor, 6 caracteres ou mais), selecione a função no menu e clique em **Executar**. Autorize quando o Google pedir.
-4. **Apague as senhas do código** e salve.
-5. **Implantar > Nova implantação > App da Web**. Executar como: **Eu**. Quem pode acessar: **Qualquer pessoa**. Copie a URL que termina em `/exec`.
-6. Cole a URL em `config.js`, entre as aspas de `API_URL`.
+3. **Implantar > Nova implantação > App da Web**. Executar como: **Eu**. Quem pode acessar: **Qualquer pessoa**. Autorize quando o Google pedir e copie a URL que termina em `/exec`.
+4. Cole a URL em `config.js`, entre as aspas de `API_URL`.
 
 As abas e a pasta de fotos no Drive são criadas sozinhas. Se mudar o `Code.gs` depois, use
 **Gerenciar implantações > lápis > Nova versão**, para a URL continuar a mesma.
@@ -33,14 +31,18 @@ O app só avisa quando é aberto. Para receber um e-mail às 7h nos dias em que 
 1. No Apps Script, crie um arquivo de script chamado `regras` e cole o conteúdo de `regras.js`.
 2. Em `ativarLembretesPorEmail`, escreva o e-mail e execute a função.
 
-## Perfis
+## Senha (desligada)
 
-| | Motorista | Gestor |
-|---|---|---|
-| Fazer checklist e adicionar fotos | sim | sim |
-| Ver caminhões, manutenção e gráficos, imprimir | sim | sim |
-| Cadastrar caminhão, lembrete e serviço | não | sim |
-| Resolver defeito, excluir, editar os itens | não | sim |
+O app abre direto, sem login, e todos podem fazer tudo. Quem tiver o endereço também pode ver, alterar e excluir.
+Exclusão errada: a linha continua na planilha, e a foto fica 30 dias na lixeira do Drive.
+
+Para passar a pedir senha, com os perfis Motorista e Gestor:
+
+1. Troque `EXIGIR_SENHA` para `true` em `config.js` e no `Code.gs`.
+2. No Apps Script, escreva as duas senhas em `configurarSenhas`, execute e **apague as senhas do código**.
+3. Publique uma nova versão da implantação.
+
+Com senha, o Motorista só faz checklist e adiciona fotos; o resto é do Gestor.
 
 ## Testes
 

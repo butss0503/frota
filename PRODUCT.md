@@ -19,7 +19,7 @@ Garantir que nenhum caminhão da Grande Aço saia com defeito crítico ou manute
 
 - Site estático sem build (index.html, styles.css, config.js, regras.js, dados.js, app.js), instalável como app (sw.js).
 - Grava primeiro no aparelho (IndexedDB) e depois envia ao Apps Script (Code.gs): funciona sem internet.
-- Em conflito vale a alteração mais nova. O motorista só inclui checklist e foto; o servidor garante.
+- Em conflito vale a alteração mais nova. Sem senha, por decisão do usuário (2026-12-18); o login com perfis existe e fica desligado em EXIGIR_SENHA.
 - Sem API_URL em config.js, roda em modo local, sem login.
 
 ## Product Principles
