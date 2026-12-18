@@ -1,0 +1,21 @@
+{
+  "name": "Grande Aço · Frota",
+  "short_name": "GA Frota",
+  "description": "Checklist, fotos e manutenção dos caminhões.",
+  "lang": "pt-BR",
+  "id": "frota",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171E26",
+  "theme_color": "#171E26",
+  "icons": [
+    { "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Fazer checklist", "url": "./index.html#/checklist" },
+    { "name": "Manutenção", "url": "./index.html#/manutencao" }
+  ]
+}

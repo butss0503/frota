@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#171E26">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="GA Frota">
+  <title>Frota — Grande Aço</title>
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icone-180.png">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("frota_tema"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="regras.js"></script>
+  <script defer src="dados.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 17v-6"/><path d="M11 17V5"/><path d="M16 17v-9"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 0-14.6-4.5"/><path d="M4 3v5h5"/><path d="M4 12a8 8 0 0 0 14.6 4.5"/><path d="M20 21v-5h-5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2.5h6v3H9z"/><path d="M8 12.5l2.5 2.5 5-5.5"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M20.5 6.5a5 5 0 0 1-6.6 6.2L7 19.6a2 2 0 0 1-2.8-2.8l6.9-6.9A5 5 0 0 1 17.500 3.500L14.500 6.500l3 3z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  </svg>
+
+  <header class="shell">
+    <div class="shell-bar">
+      <div class="shell-inner">
+        <span class="shell-brand"><img src="assets/logo-negativo.png" alt="Grande Aço — Indústria de Aço" width="75" height="46"></span>
+        <span class="shell-divider" aria-hidden="true"></span>
+        <h1 class="shell-product" style="margin:0">Frota</h1>
+        <div class="shell-actions">
+          <button type="button" class="shell-btn" data-acao="instalar" id="btnInstalar" title="Instalar como aplicativo" hidden><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Instalar</span></button>
+          <button type="button" class="shell-btn perfil" data-acao="perfil" id="btnPerfil" title="Trocar perfil ou sair" hidden><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="perfilNome"></span></button>
+          <button type="button" class="shell-btn" data-acao="ajustes" id="btnNuvem" title="Ajustes e sincronização"><span class="luz" id="luz"></span><span class="nav-label" id="nuvemTexto"></span><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg><span class="visually-hidden">Ajustes</span></button>
+          <button type="button" class="shell-btn" data-acao="tema" id="btnTema" title="Alternar aparência" aria-label="Alternar aparência"></button>
+        </div>
+      </div>
+    </div>
+    <nav class="shell-tabs" aria-label="Seções">
+      <div class="shell-inner tabs" role="tablist">
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="checklist" data-aba="checklist"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Checklist</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="caminhoes" data-aba="caminhoes"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span>Caminhões</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="manutencao" data-aba="manutencao"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg><span>Manutenção</span><span class="tab-badge" id="contadorManut" hidden></span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="graficos" data-aba="graficos"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg><span>Gráficos</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="imprimir" data-aba="imprimir"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg><span>Imprimir</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="checklist" class="tab-content" role="tabpanel" aria-label="Checklist"></section>
+    <section id="caminhoes" class="tab-content" role="tabpanel" aria-label="Caminhões"></section>
+    <section id="manutencao" class="tab-content" role="tabpanel" aria-label="Manutenção"></section>
+    <section id="graficos" class="tab-content" role="tabpanel" aria-label="Gráficos"></section>
+    <section id="imprimir" class="tab-content" role="tabpanel" aria-label="Imprimir"></section>
+    <noscript>Ative o JavaScript para usar a Frota.</noscript>
+  </main>
+
+  <div id="printArea"></div>
+  <div id="dica" role="tooltip" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

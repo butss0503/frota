@@ -1,0 +1,5 @@
+# Backups baixados pelo app (dados e fotos da frota)
+frota-backup-*.json
+
+node_modules/
+*.log
